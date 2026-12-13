@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.hypothesis/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local data
+*.sqlite3
+legacy_exp/
+out/
+staticfiles/
+media/
+
+# Session transcripts are personal records: kept offline, not in the repo.
+docs/conversation-*.md
+
+# Generated agreements are deployment output: build them, don't commit them.
+# (the worked examples in docs/agreements/example/ are committed)
+docs/agreements/*.pdf
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

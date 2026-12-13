@@ -1,0 +1,62 @@
+{% load money %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}{% endblock %}</title>
+<style>
+  /* A print stylesheet, not a screen stylesheet. These documents are meant
+     to be printed, signed and filed. */
+  @page {
+    size: A4;
+    margin: 22mm 20mm 20mm;
+    @bottom-center {
+      content: counter(page) " of " counter(pages);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 9pt;
+      color: #555;
+    }
+  }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #111;
+    margin: 0;
+  }
+
+  h1 { font-size: 15pt; text-align: center; margin: 0 0 0.2rem; letter-spacing: 0.02em; }
+  h2 { font-size: 12pt; margin: 1.6rem 0 0.5rem; }
+  .subtitle { text-align: center; color: #444; margin: 0 0 1.4rem; font-size: 10.5pt; }
+
+  ol.clauses { padding-left: 1.4rem; margin: 0; }
+  ol.clauses > li { margin-bottom: 0.65rem; }
+  ol.clauses > li::marker { font-weight: bold; }
+
+  .amended { background: #f4f6f4; }
+  .note {
+    font-size: 9.5pt; color: #555; border-left: 3px solid #bbb;
+    padding: 0.35rem 0 0.35rem 0.7rem; margin: 0.6rem 0;
+  }
+
+  .parties { margin-top: 2rem; }
+  .signature-block { margin-top: 1.6rem; }
+  .signature-line {
+    border-bottom: 1px solid #333; height: 2.1rem; margin-bottom: 0.15rem;
+    max-width: 22rem;
+  }
+  .caption { font-size: 9pt; color: #555; }
+  .filled { border-bottom: 1px solid #333; padding-bottom: 0.1rem; }
+
+  table.party { border-collapse: collapse; width: 100%; margin-top: 0.6rem; }
+  table.party td { padding: 0.18rem 0.5rem 0.18rem 0; vertical-align: bottom; }
+  table.party td.label { color: #555; width: 9rem; font-size: 9.5pt; }
+
+  .footer-note { margin-top: 2.4rem; font-size: 9pt; color: #555; border-top: 1px solid #ccc; padding-top: 0.5rem; }
+</style>
+{% block extra_style %}{% endblock %}
+</head>
+<body>
+{% block document %}{% endblock %}
+</body>
+</html>

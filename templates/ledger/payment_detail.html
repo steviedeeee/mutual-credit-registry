@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load money %}
+
+{% block title %}Payment — mlets{% endblock %}
+
+{% block content %}
+<h1>{{ payment.description|default:"Payment" }}</h1>
+<p class="subtitle">
+  {{ payment.value_date }} ·
+  <span class="tag {{ payment.kind }}">{{ payment.kind }}</span>
+  <span class="tag {{ payment.status }}">{{ payment.status }}</span>
+  {% if payment.created_by %} · recorded by {{ payment.created_by }}{% endif %}
+</p>
+
+<h2>Entries</h2>
+<table>
+  <thead>
+    <tr><th>Account</th><th>Kind</th><th class="num">Amount</th><th>Memo</th></tr>
+  </thead>
+  <tbody>
+  {% for line in lines %}
+    <tr>
+      <td>{{ line.name }}</td>
+      <td>{{ line.kind }}</td>
+      <td class="num {{ line.amount_minor|balance_class }}">
+        {{ line.amount_minor|signed_money:scale }}
+      </td>
+      <td>{{ line.memo }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="subtitle">
+  The entries above sum to zero. That is enforced by the database, not by
+  convention: an unbalanced payment cannot be committed.
+</p>
+
+{% if payment.trustee_requested %}
+<div class="card">
+  <h3>Clause 13 — repayment sought</h3>
+  <p>
+    The trustee has directed that repayment be sought
+    {% if payment.trustee_requested_by %} by {{ payment.trustee_requested_by }}{% endif %}.
+  </p>
+  {% if payment.trustee_request_note %}<p>{{ payment.trustee_request_note }}</p>{% endif %}
+  {% if user.can_request_repayment %}
+  <form method="post" action="{{ community_prefix }}/payments/{{ payment.id }}/trustee-request/">
+    {% csrf_token %}
+    <input type="hidden" name="requested" value="false">
+    <button type="submit" class="btn secondary">Clear the request</button>
+  </form>
+  {% endif %}
+</div>
+{% elif user.can_request_repayment %}
+<div class="card">
+  <h3>Clause 13 — request repayment</h3>
+  <p>
+    Direct that repayment be sought from the member. The request is recorded
+    on the payment and in the audit log.
+  </p>
+  <form method="post" action="{{ community_prefix }}/payments/{{ payment.id }}/trustee-request/">
+    {% csrf_token %}
+    <input type="hidden" name="requested" value="true">
+    <label>Note
+      <input type="text" name="note" placeholder="optional">
+    </label>
+    <button type="submit" class="btn">Request repayment</button>
+  </form>
+</div>
+{% endif %}
+
+{% if user.can_record_transactions and payment.status == "recorded" %}
+<div class="card">
+  <h3>Record the payee's response</h3>
+  <p>
+    The payee confirms a payment, or disputes it. In the back office the
+    administrator or transaction recorder records that response on the payee's
+    behalf. A dispute goes to the trustee.
+  </p>
+  <form method="post" action="{{ community_prefix }}/payments/{{ payment.id }}/acknowledge/">
+    {% csrf_token %}
+    <div class="actions">
+      <label>How was it confirmed?
+        <select name="method">
+          <option value="in_person" selected>In person</option>
+          <option value="phone">By phone</option>
+          <option value="email">By email</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>Note
+        <input type="text" name="note" placeholder="optional">
+      </label>
+    </div>
+    <div class="actions">
+      <button type="submit" name="outcome" value="acknowledged" class="btn">
+        Record acknowledgement
+      </button>
+      <button type="submit" name="outcome" value="disputed" class="btn secondary">
+        Record dispute
+      </button>
+    </div>
+  </form>
+</div>
+{% endif %}
+
+{% if user.can_rescind and payment.status != "reversed" and payment.status != "void" %}
+<div class="card">
+  <h3>Rescind</h3>
+  <p>
+    Nothing is ever deleted. Rescinding posts a reversing payment and marks
+    the original as reversed, so the history stays reconstructable.
+  </p>
+  <form method="post" action="{{ community_prefix }}/payments/{{ payment.id }}/reverse/">
+    {% csrf_token %}
+    <button type="submit" class="btn danger">Reverse this payment</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

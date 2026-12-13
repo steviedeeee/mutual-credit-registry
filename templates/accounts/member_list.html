@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load money %}
+
+{% block title %}Members — mlets{% endblock %}
+
+{% block content %}
+<h1>Members</h1>
+<p class="subtitle">
+  Every member's trading number, balance and turnover is visible to every
+  other member. That is clause 7 of the member agreement, and it is what
+  makes the community's credit worth anything.
+</p>
+
+<form method="get" class="actions" style="margin-bottom: 1rem;">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search by name or number"
+         style="max-width: 20rem;">
+  <button type="submit" class="btn secondary small">Search</button>
+  {% if q %}<a href="{{ community_prefix }}/members/" class="btn secondary small">Clear</a>{% endif %}
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Number</th>
+      <th>Name</th>
+      <th>Status</th>
+      <th class="num">Balance</th>
+      <th class="num">Turnover</th>
+      <th>Charged?</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.member_number }}</td>
+      <td>{{ row.first_name }} {{ row.last_name }}</td>
+      <td><span class="tag">{{ row.status }}</span></td>
+      <td class="num {{ row.balance_minor|balance_class }}">
+        {{ row.balance_minor|money:scale }}
+      </td>
+      <td class="num">{{ row.turnover_minor|money:scale }}</td>
+      <td>{% if row.charges_apply %}yes{% else %}no{% endif %}</td>
+      <td><a href="{{ community_prefix }}/members/{{ row.membership_id }}/">Statement</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7">No members yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

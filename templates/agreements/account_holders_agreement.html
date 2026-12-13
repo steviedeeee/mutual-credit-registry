@@ -1,0 +1,71 @@
+{% extends "agreements/_print_base.html" %}
+
+{% block title %}Account Holder's Agreement — {{ community.name }}{% endblock %}
+
+{% block document %}
+<h1>MUTUAL CREDIT SYSTEM</h1>
+<h1 style="font-weight:normal;">Account Holder's Agreement</h1>
+<p class="subtitle">
+  {{ community.name }} · {{ community.unit_name }}<br>
+  As amended, {{ amended_on }}
+</p>
+
+<ol class="clauses">
+  <li>The LETS System provides members with an information exchange that supports trading, records transactions and keeps accounts as members request.</li>
+
+  <li>Members shall be willing to trade using the internal currency for items they have listed in the Noticeboard.</li>
+
+  <li>Units of the internal currency can only be transferred from one member's account to another's by the member making payment, or by the Administration applying service charges.</li>
+
+  <li>The Administration of the system will not create the internal currency, and will commit to maintaining a balance of zero in the system as a whole.</li>
+
+  <li>The Trustee may decline to record or may rescind a transaction that is considered inappropriate, or detrimental to the integrity or reputation of the system.</li>
+
+  <li class="amended">
+    One Unit of internal currency is considered to represent the nearest equivalent of one National Unit of currency, <strong>for the convenience of pricing only. The internal currency is not convertible into national currency and is not redeemable. The System has no obligation to exchange internal currency for national currency at any rate or in any circumstances, and no member acquires any right to national currency in respect of any balance. Where the Administration charges a member in national currency, that charge is made in respect of the System's own costs and creates no entitlement to internal currency.</strong>
+  </li>
+
+  <li>Any account holder may know the trading number, balance and turnover of another account holder at any time.</li>
+
+  <li>Members are responsible for recording their internal currency income for tax purposes.</li>
+
+  <li>The LETS System is not responsible for the quality of goods or services listed and exchanged by members.</li>
+
+  <li>The Administration is authorized to levy charges on member's accounts in the internal currency at rates assessed by the Trustee in liaison with the Member's Board.</li>
+
+  <li>At termination or dormancy of a membership, the member is responsible for returning their balance to zero, if they have a negative account balance.</li>
+
+  <li>Account defaults will become the collective debt of the LETS membership, and serviced by member's fees in an account separate to the Administration account.</li>
+
+  <li>The Trustee may request on behalf of the membership that the member make up their commitment to the community and the request may be made public.</li>
+</ol>
+
+<div class="note">
+  Clause 6 is shown shaded. It was amended so that the notional parity it
+  describes cannot be read as a promise to exchange. The wording is identical
+  to the side-letter members sign alongside this Agreement.
+</div>
+
+<div class="parties">
+  <table class="party">
+    <tr><td class="label">Member</td><td></td><td class="label">Member number</td><td></td></tr>
+    <tr><td class="label">Signature</td><td></td><td class="label">Date</td><td></td></tr>
+  </table>
+
+  <div class="signature-block">
+    <div class="signature-line"></div>
+    <div class="caption">Member</div>
+  </div>
+
+  <div class="signature-block">
+    <div class="signature-line"></div>
+    <div class="caption">For and on behalf of {{ community.name }}</div>
+  </div>
+</div>
+
+<p class="footer-note">
+  {{ community.name }} · {{ community.unit_name }} ·
+  Administrator: {{ community.contact_name|default:"—" }}
+  {% if community.contact_email %}· {{ community.contact_email }}{% endif %}
+</p>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Register a community — mlets{% endblock %}
+
+{% block content %}
+<h1>Register a community</h1>
+<p class="subtitle">
+  A community is a currency system with its own unit, members and accounts.
+  Creating one also creates its Administration Account #1.
+</p>
+
+<div class="card" style="max-width: 32rem;">
+  <form method="post">
+    {% csrf_token %}
+    <label for="name">Community name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="slug">URL slug</label>
+    <input type="text" id="slug" name="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*"
+           placeholder="your-town" required>
+    <p class="subtitle">Lower-case letters, digits and single hyphens. It appears in the URL.</p>
+
+    <label for="unit_name">Currency unit</label>
+    <input type="text" id="unit_name" name="unit_name" placeholder="Credits" required>
+
+    <button type="submit" class="btn">Create the community</button>
+    <a href="/communities/" class="btn secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "agreements/_print_base.html" %}
+{% load money %}
+
+{% block title %}{{ statement.title }}{% endblock %}
+
+{% block extra_style %}
+  .statement-head { text-align: center; border-bottom: 1px solid #333; padding-bottom: 0.8rem; margin-bottom: 1rem; }
+  .statement-head .org { font-size: 13pt; font-weight: bold; letter-spacing: 0.03em; }
+  .statement-head .contact { font-size: 9pt; color: #444; }
+  table.statement { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin-top: 0.7rem; }
+  table.statement th { border-bottom: 1px solid #333; text-align: left; padding: 0.3rem 0.3rem; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.04em; }
+  table.statement td { border-bottom: 1px solid #ddd; padding: 0.25rem 0.3rem; vertical-align: top; }
+  table.statement .num { text-align: right; white-space: nowrap; }
+  table.statement tr.total td { border-top: 1px solid #333; border-bottom: none; font-weight: bold; }
+  .meta { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.8rem; font-size: 9.5pt; }
+  .meta td { padding: 0.15rem 0.5rem 0.15rem 0; vertical-align: top; }
+  .meta td.label { color: #555; width: 9rem; }
+  .summary { margin-top: 1rem; font-size: 9.5pt; }
+  .summary span { margin-right: 1.4rem; }
+  .notice { margin-top: 1.4rem; font-size: 9pt; color: #444; border-top: 1px solid #ccc; padding-top: 0.5rem; }
+  .notes { margin-top: 0.9rem; font-size: 8.5pt; color: #555; }
+{% endblock %}
+
+{% block document %}
+<div class="statement-head">
+  <div class="org">{{ statement.community.name }}</div>
+  <div class="contact">
+    {% if statement.community.address_line1 %}{{ statement.community.address_line1 }}<br>{% endif %}
+    {% if statement.community.address_line2 %}{{ statement.community.address_line2 }}<br>{% endif %}
+    {% if statement.community.town %}{{ statement.community.town }}{% endif %}
+    {% if statement.community.region %}, {{ statement.community.region }}{% endif %}
+    {% if statement.community.postcode %} {{ statement.community.postcode }}{% endif %}
+    {% if statement.community.contact_email %}<br>{{ statement.community.contact_email }}{% endif %}
+    {% if statement.community.contact_phone %} · {{ statement.community.contact_phone }}{% endif %}
+  </div>
+</div>
+
+<h1>{{ statement.title }}</h1>
+<table class="meta">
+  <tr><td class="label">Account holder</td><td>{{ statement.member.full_name }}</td></tr>
+  <tr><td class="label">Trading number</td><td>{{ statement.membership.member_number }}</td></tr>
+  <tr><td class="label">Statement period</td><td>{% if statement.period %}{{ statement.period.label }} ({{ statement.period.opens_on|date:"j M Y" }} – {{ statement.period.closes_on|date:"j M Y" }}){% else %}To date{% endif %}</td></tr>
+  <tr><td class="label">Prepared</td><td>{{ statement.as_of|date:"j M Y" }}</td></tr>
+</table>
+
+<table class="statement">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Date</th>
+      <th>Account # - Name</th>
+      <th>Description</th>
+      <th class="num">Credit</th>
+      <th class="num">Debit</th>
+      <th class="num">Balance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="6">Brought forward</td>
+      <td class="num">{{ statement.opening_minor|money:scale }}</td>
+    </tr>
+    {% for line in statement.rows %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ line.date|date:"j M Y" }}</td>
+        <td>{{ line.account_label }}</td>
+        <td>{{ line.description }}{% if line.trustee_requested %} (trustee request){% endif %}</td>
+        <td class="num">{% if line.amount_minor > 0 %}{{ line.amount_minor|money:scale }}{% endif %}</td>
+        <td class="num">{% if line.amount_minor < 0 %}{{ line.amount_minor|money:scale }}{% endif %}</td>
+        <td class="num">{{ line.balance_minor|money:scale }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7">No transactions in this period.</td></tr>
+    {% endfor %}
+    <tr class="total">
+      <td colspan="4">Totals for the period</td>
+      <td class="num">{{ statement.period_credit_minor|money:scale }}</td>
+      <td class="num">{{ statement.period_debit_minor|money:scale }}</td>
+      <td></td>
+    </tr>
+    <tr class="total">
+      <td colspan="6">Carried forward</td>
+      <td class="num">{{ statement.closing_minor|money:scale }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="summary">
+  <span>Lifetime credit {{ statement.lifetime_credit_minor|money:scale }}</span>
+  <span>Lifetime debit {{ statement.lifetime_debit_minor|money:scale }}</span>
+  <span>Postings {{ statement.transaction_count }}</span>
+</div>
+
+<div class="notes">
+  Unit: {{ statement.notes.unit_name }} ·
+  Town / region: {{ statement.notes.town }}{% if statement.notes.region %}, {{ statement.notes.region }}{% endif %} ·
+  Transaction fee: {{ statement.notes.fee }}
+</div>
+
+<p class="notice">
+  Please examine this statement at once. If no error is reported within 30 days
+  after receipt, the statement will be considered correct.
+</p>
+{% endblock %}

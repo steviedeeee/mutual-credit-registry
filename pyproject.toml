@@ -1,0 +1,65 @@
+[project]
+name = "mlets"
+version = "0.1.0"
+description = "A modern rebuild of the MultiLETS mutual-credit (community currency) system"
+requires-python = ">=3.12"
+# NOTE: no web framework yet, on purpose. The domain and data layers are
+# framework-agnostic so the stack can be chosen once the ledger is proven.
+# See docs/02-architecture-and-stack.md for the recommendation.
+dependencies = [
+    "psycopg[binary]>=3.2",
+    # --- web layer -------------------------------------------------
+    # Django 5.2 LTS: supported until April 2028.
+    "django>=5.2,<5.3",
+    "django-htmx>=1.23",
+    "django-anymail>=10.2",
+    "gunicorn>=23.0",
+    "uvicorn[standard]>=0.30",
+    "whitenoise>=6.9",
+    "weasyprint>=62",         # HTML/CSS -> PDF: agreements, statements, labels
+    "argon2-cffi>=23.1",
+    "webauthn>=2.5",
+    "segno>=1.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=7.0",
+    "hypothesis>=6.115",
+    "ruff>=0.9",
+    "django-stubs>=5.2",
+    "mypy>=1.14",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mlets"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+python_files = ["test_*.py"]
+addopts = "-q --strict-markers"
+markers = [
+    "integration: requires a running Postgres (skipped automatically if absent)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011", "RUF001"]
+# Django's `choices = [...]`, `inlines = [...]` and generated migrations all
+# use mutable class attributes; ruff wants a ClassVar annotation that
+# Django's own machinery does not need.
+"src/mlets/web/**" = ["RUF012"]

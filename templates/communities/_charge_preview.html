@@ -1,0 +1,47 @@
+{% load money %}
+{% if error %}
+  <p class="msg error">{{ error }}</p>
+{% elif plan %}
+  {% if plan.charges %}
+    <table>
+      <thead>
+        <tr>
+          <th>Member</th>
+          <th class="num">Balance before</th>
+          <th class="num">Charge</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for charge in plan.charges %}
+        <tr>
+          <td>{{ charge.member_number }}</td>
+          <td class="num">{{ charge.computation.base_balance|money:scale }}</td>
+          <td class="num debt">
+            {{ charge.computation.member_amount.minor|money:scale }}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th>{{ plan.members_charged }} member(s)</th>
+          <th></th>
+          <th class="num">{{ plan.total_minor|money:scale }}</th>
+        </tr>
+      </tfoot>
+    </table>
+    <p class="subtitle">
+      Rounding remainder carried forward:
+      {{ plan.dust_numerator|thousands }} of 10,000 minor units.
+    </p>
+    <form method="post" action="{{ community_prefix }}/periods/{{ period.id }}/run-charges/">
+      {% csrf_token %}
+      <input type="hidden" name="policy" value="{{ policy_id }}">
+      <button type="submit" class="btn">Apply these charges</button>
+    </form>
+  {% else %}
+    <p>No members would be charged under this policy.</p>
+  {% endif %}
+{% else %}
+  <p class="subtitle">Choose a policy to preview the charges.</p>
+{% endif %}

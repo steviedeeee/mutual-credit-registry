@@ -1,0 +1,165 @@
+{
+  "ACC": {
+    "source": "ACCOUNTS.DAT",
+    "records": 0,
+    "record_width": 50,
+    "columns": [
+      "ACCOUNTID:16",
+      "NAME:20",
+      "PHONE:14"
+    ]
+  },
+  "ACK": {
+    "source": "ACKHIST.DAT",
+    "records": 0,
+    "record_width": 115,
+    "columns": [
+      "ACKDATE:4",
+      "GIVID:16",
+      "GIVNAME:8",
+      "RECID:16",
+      "RECNAME:8",
+      "AMOUNT:5",
+      "NETWORKID:16",
+      "DESCRIPTION:40",
+      "ACKTYPE:2"
+    ]
+  },
+  "AST": {
+    "source": "ACKSTACK.DAT",
+    "records": 0,
+    "record_width": 123,
+    "columns": [
+      "ACKNOWLID:4",
+      "ACKDATE:4",
+      "GIVID:16",
+      "GIVNAME:8",
+      "RECID:16",
+      "RECNAME:8",
+      "AMOUNT:5",
+      "NETWORKID:16",
+      "DESCRIPTION:40",
+      "ERROR_FLAG:4",
+      "ACKTYPE:2"
+    ]
+  },
+  "CAT": {
+    "source": "CATEGORY.DAT",
+    "records": 0,
+    "record_width": 42,
+    "columns": [
+      "CATEGORY:2",
+      "DESCRIPTION:40"
+    ]
+  },
+  "JHS": {
+    "source": "JOUHIST.DAT",
+    "records": 0,
+    "record_width": 103,
+    "columns": [
+      "POSTDATE:4",
+      "ACKDATE:4",
+      "ORIGINID:16",
+      "WITHID:16",
+      "AMOUNT:5",
+      "NETWORKID:16",
+      "DESCRIPTION:40",
+      "ACKTYPE:2"
+    ]
+  },
+  "JOU": {
+    "source": "JOURNAL.DAT",
+    "records": 0,
+    "record_width": 103,
+    "columns": [
+      "POSTDATE:4",
+      "ACKDATE:4",
+      "ORIGINID:16",
+      "WITHID:16",
+      "AMOUNT:5",
+      "NETWORKID:16",
+      "DESCRIPTION:40",
+      "ACKTYPE:2"
+    ]
+  },
+  "LED": {
+    "source": "LEDGERS.DAT",
+    "records": 2,
+    "record_width": 76,
+    "columns": [
+      "ORIGINID:16",
+      "NETWORKID:16",
+      "OBALANCE:5",
+      "OTURNOVER:6",
+      "ORATIO:4",
+      "OTRANSACT:4",
+      "CBALANCE:5",
+      "CTURNOVER:6",
+      "CRATIO:4",
+      "CTRANSACT:4",
+      "NCRATIO:4",
+      "CHARGEFRACT:2"
+    ]
+  },
+  "NET": {
+    "source": "NETWORKS.DAT",
+    "records": 1,
+    "record_width": 93,
+    "columns": [
+      "NETWORKID:16",
+      "NETWORKNAME:30",
+      "UNITNAME:8",
+      "CONTACT:25",
+      "PHONE:14"
+    ]
+  },
+  "NTC": {
+    "source": "NOTICES.DAT",
+    "records": 0,
+    "record_width": 28,
+    "columns": [
+      "ACCOUNTID:16",
+      "CATEGORY:2",
+      "TYPE:2",
+      "CREATEDATE:4",
+      "EXPIRYDATE:4"
+    ]
+  },
+  "ORI": {
+    "source": "ORIGINS.DAT",
+    "records": 2,
+    "record_width": 263,
+    "columns": [
+      "ORIGINID:16",
+      "LASTNAME:40",
+      "FIRSTNAME:20",
+      "ALTNAME:20",
+      "STREET:40",
+      "STREET2:40",
+      "TOWN:20",
+      "POSTCODE:10",
+      "PHONE:14",
+      "ALTPHONE:30",
+      "REGION:4",
+      "JOINDATE:4",
+      "STATUS:1",
+      "CHARGE:1",
+      "DISTRIB:3"
+    ]
+  },
+  "SET": {
+    "source": "SETUP.DAT",
+    "records": 1,
+    "record_width": 62,
+    "columns": [
+      "CLOSE_DATE:4",
+      "CLOSE_STATUS:1",
+      "PAGE_LENGTH:1",
+      "SETP_LENGTH:10",
+      "CONDENSED_ON:10",
+      "PRINT_PORT:4",
+      "REG_NAME:16",
+      "HOME_NAME:16"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load money %}
+
+{% block title %}Period End — mlets{% endblock %}
+
+{% block content %}
+<h1>Period End</h1>
+<p class="subtitle">
+  Every one, two or three months the payments are cleared and moved to the
+  journal, charges are applied, the marketplace is tidied up, statements
+  are published, and the system analysis is run.
+</p>
+
+<div class="card" style="max-width: 30rem;">
+  <h3>Open a new period</h3>
+  <form method="post" action="{{ community_prefix }}/periods/open/">
+    {% csrf_token %}
+    <label for="label">Label</label>
+    <input type="text" id="label" name="label" placeholder="2026 Q2" required>
+
+    <label for="opens_on">Opens on</label>
+    <input type="date" id="opens_on" name="opens_on" required>
+
+    <label for="closes_on">Closes on</label>
+    <input type="date" id="closes_on" name="closes_on" required>
+
+    <button type="submit" class="btn">Open the period</button>
+  </form>
+</div>
+
+<h2>Periods</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Period</th>
+      <th>Opens</th>
+      <th>Closes</th>
+      <th>Status</th>
+      <th class="num">Charge runs</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.label }}</td>
+      <td>{{ row.opens_on }}</td>
+      <td>{{ row.closes_on }}</td>
+      <td><span class="tag">{{ row.status }}</span></td>
+      <td class="num">{{ row.charge_runs }}</td>
+      <td><a href="{{ community_prefix }}/periods/{{ row.id }}/">Open</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">No periods yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

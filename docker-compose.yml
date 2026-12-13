@@ -1,0 +1,97 @@
+# The development and deployment stack.
+#
+#   docker compose up --build
+#
+# Deliberately small: one Postgres, one web process, one reverse proxy with
+# automatic TLS. A community of a few hundred members does not need more.
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mlets}
+      POSTGRES_USER: ${POSTGRES_USER:-mlets}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Bound to the loopback interface so `runserver` and `pytest` on the host
+    # can reach it. It is not exposed to the network.
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mlets}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    command: >
+      postgres -c log_min_duration_statement=200ms
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-mlets}
+      POSTGRES_USER: ${POSTGRES_USER:-mlets}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_TIME_ZONE: ${POSTGRES_TIME_ZONE:-UTC}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in .env}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
+      MLETS_TRUST_PROXY: "1"
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost}
+      MLETS_COMMUNITY_SLUG: ${MLETS_COMMUNITY_SLUG:-}
+      MLETS_DEPLOYMENT_MODE: ${MLETS_DEPLOYMENT_MODE:-single}
+      MLETS_BACKUP_DIR: /app/backups
+      MLETS_BACKUP_ON_LOGOUT: ${MLETS_BACKUP_ON_LOGOUT:-1}
+      MLETS_RP_ID: ${MLETS_RP_ID:-}
+      MLETS_RP_NAME: ${MLETS_RP_NAME:-mlets}
+      MLETS_ASSET_VERSION: ${MLETS_ASSET_VERSION:-2026-12-13-1}
+      EMAIL_BACKEND: ${EMAIL_BACKEND:-django.core.mail.backends.console.EmailBackend}
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+      EMAIL_USE_TLS: ${EMAIL_USE_TLS:-1}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-no-reply@example.org}
+      MLETS_SYSTEM_EMAIL: ${MLETS_SYSTEM_EMAIL:-no-reply@example.org}
+      MLETS_IMAP_HOST: ${MLETS_IMAP_HOST:-}
+      MLETS_IMAP_PORT: ${MLETS_IMAP_PORT:-993}
+      MLETS_IMAP_USER: ${MLETS_IMAP_USER:-}
+      MLETS_IMAP_PASSWORD: ${MLETS_IMAP_PASSWORD:-}
+      TIME_ZONE: ${TIME_ZONE:-UTC}
+    volumes:
+      - staticfiles:/app/staticfiles
+      - media:/app/media
+      - backups:/app/backups
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      MLETS_DOMAIN: ${MLETS_DOMAIN:-localhost}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on:
+      - web
+
+volumes:
+  pgdata:
+  staticfiles:
+  media:
+  backups:
+  caddydata:
+  caddyconfig:

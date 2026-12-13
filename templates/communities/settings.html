@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Administration settings — mlets{% endblock %}
+
+{% block content %}
+<h1>Administration settings</h1>
+<p class="subtitle">
+  The system's own details and the transaction fee. These are set during
+  installation and can be edited here.
+</p>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+
+  <div class="card">
+    <h2>System</h2>
+    <p>
+      {{ form.name.label_tag }} {{ form.name }}
+      {{ form.name.errors }}
+    </p>
+    <p>
+      {{ form.unit_name.label_tag }} {{ form.unit_name }}
+      {{ form.unit_name.errors }}
+    </p>
+    <p>
+      <a href="{{ community_prefix }}/settings/password/">Change your password</a>
+      · <a href="{{ community_prefix }}/settings/passkeys/">Passkeys</a>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Contact details</h2>
+    <p>
+      {{ form.contact_name.label_tag }} {{ form.contact_name }}
+      {{ form.contact_name.errors }}
+    </p>
+    <p>
+      {{ form.contact_email.label_tag }} {{ form.contact_email }}
+      {{ form.contact_email.errors }}
+    </p>
+    <p>
+      {{ form.contact_phone.label_tag }} {{ form.contact_phone }}
+      {{ form.contact_phone.errors }}
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Address</h2>
+    <p>
+      {{ form.address_line1.label_tag }} {{ form.address_line1 }}
+      {{ form.address_line1.errors }}
+    </p>
+    <p>
+      {{ form.address_line2.label_tag }} {{ form.address_line2 }}
+      {{ form.address_line2.errors }}
+    </p>
+    <p>
+      {{ form.town.label_tag }} {{ form.town }}
+      {{ form.town.errors }}
+    </p>
+    <p>
+      {{ form.postcode.label_tag }} {{ form.postcode }}
+      {{ form.postcode.errors }}
+    </p>
+    <p>
+      {{ form.region.label_tag }} {{ form.region }}
+      {{ form.region.errors }}
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Monthly charges</h2>
+    <p class="subtitle">
+      Close Period End applies these to the period, then closes it. If both are
+      set, the flat fee is charged first and demurrage is calculated on the
+      balance it leaves.
+    </p>
+    <p>
+      {{ form.monthly_flat_fee_policy.label_tag }} {{ form.monthly_flat_fee_policy }}
+      {{ form.monthly_flat_fee_policy.errors }}
+    </p>
+    <p>
+      {{ form.monthly_charge_policy.label_tag }} {{ form.monthly_charge_policy }}
+      {{ form.monthly_charge_policy.errors }}
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Transaction fee</h2>
+    <p class="subtitle">
+      A percentage of a member-to-member payment, taken when it is recorded.
+      Flat fees are monthly charges, above. The fee is capped below the payment
+      amount, so the receiver is never pushed into debt.
+    </p>
+    <p>
+      {{ form.transaction_fee_kind.label_tag }} {{ form.transaction_fee_kind }}
+      {{ form.transaction_fee_kind.errors }}
+    </p>
+    <p>
+      {{ form.transaction_fee_rate.label_tag }} {{ form.transaction_fee_rate }}
+      {{ form.transaction_fee_rate.errors }}
+    </p>
+    <p>
+      {{ form.payer_share.label_tag }} {{ form.payer_share }}
+      {{ form.payer_share.errors }}
+    </p>
+    <p>
+      {{ form.receiver_share.label_tag }} {{ form.receiver_share }}
+      {{ form.receiver_share.errors }}
+    </p>
+    <p class="subtitle">The payer and receiver shares must add up to 100%.</p>
+  </div>
+
+  <button type="submit" class="btn">Save settings</button>
+</form>
+{% endblock %}

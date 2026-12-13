@@ -1,0 +1,43 @@
+{% extends "agreements/_print_base.html" %}
+{% load money %}
+
+{% block title %}Certificate of Account — {{ member.full_name }}{% endblock %}
+
+{% block extra_style %}
+  .certificate-head { text-align: center; border-bottom: 1px solid #333; padding-bottom: 0.8rem; margin-bottom: 1.4rem; }
+  .certificate-head .org { font-size: 13pt; font-weight: bold; }
+  .certificate-head .contact { font-size: 9pt; color: #444; }
+  table.certificate { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: 10.5pt; }
+  table.certificate td { padding: 0.3rem 0.5rem 0.3rem 0; border-bottom: 1px solid #ddd; vertical-align: top; }
+  table.certificate td.label { color: #555; width: 10rem; }
+  .certificate-note { margin-top: 2rem; font-size: 9.5pt; color: #444; }
+{% endblock %}
+
+{% block document %}
+<div class="certificate-head">
+  <div class="org">{{ community.name }}</div>
+  <div class="contact">
+    {% if community.address_line1 %}{{ community.address_line1 }}<br>{% endif %}
+    {% if community.town %}{{ community.town }}{% endif %}
+    {% if community.region %}, {{ community.region }}{% endif %}
+    {% if community.postcode %} {{ community.postcode }}{% endif %}
+    {% if community.contact_email %}<br>{{ community.contact_email }}{% endif %}
+  </div>
+</div>
+
+<h1>Certificate of Account</h1>
+<p class="subtitle">As at {{ as_of|date:"j M Y" }}</p>
+
+<table class="certificate">
+  <tr><td class="label">Account holder</td><td>{{ member.full_name }}</td></tr>
+  <tr><td class="label">Trading number</td><td>{{ membership.member_number }}</td></tr>
+  <tr><td class="label">Balance</td><td>{{ balance_minor|money:scale }} {{ unit_name }}</td></tr>
+  <tr><td class="label">Turnover</td><td>{{ turnover_minor|money:scale }} {{ unit_name }}</td></tr>
+  <tr><td class="label">Postings</td><td>{{ transaction_count }}</td></tr>
+</table>
+
+<p class="certificate-note">
+  This certifies the position of the account named above, as recorded in the
+  community's ledger.
+</p>
+{% endblock %}

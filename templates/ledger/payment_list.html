@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load money %}
+
+{% block title %}Payments — mlets{% endblock %}
+
+{% block content %}
+<h1>Payments</h1>
+<p class="subtitle">Every posting in the community's ledger.</p>
+
+{% if user.can_record_transactions %}
+<div class="actions" style="margin-bottom: 1rem;">
+  <a href="{{ community_prefix }}/payments/new/" class="btn">Record a payment</a>
+</div>
+{% endif %}
+
+<form method="get" class="actions" style="margin-bottom: 1rem;">
+  <select name="kind" onchange="this.form.submit()">
+    <option value="">All kinds</option>
+    <option value="trade" {% if kind == "trade" %}selected{% endif %}>Trades</option>
+    <option value="charge" {% if kind == "charge" %}selected{% endif %}>Charges</option>
+    <option value="reversal" {% if kind == "reversal" %}selected{% endif %}>Reversals</option>
+  </select>
+  <select name="status" onchange="this.form.submit()">
+    <option value="">Any status</option>
+    <option value="recorded" {% if status == "recorded" %}selected{% endif %}>Recorded</option>
+    <option value="acknowledged" {% if status == "acknowledged" %}selected{% endif %}>Acknowledged</option>
+    <option value="disputed" {% if status == "disputed" %}selected{% endif %}>Disputed</option>
+    <option value="reversed" {% if status == "reversed" %}selected{% endif %}>Reversed</option>
+  </select>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>From</th>
+      <th>To</th>
+      <th>Description</th>
+      <th>Kind</th>
+      <th>Status</th>
+      <th class="num">Amount</th>
+      <th>Recorded by</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.value_date }}</td>
+      <td>{{ row.from_name }}</td>
+      <td>{{ row.to_name }}</td>
+      <td>{{ row.description }}</td>
+      <td><span class="tag {{ row.kind }}">{{ row.kind }}</span></td>
+      <td><span class="tag {{ row.status }}">{{ row.status }}</span></td>
+      <td class="num">{{ row.total_minor|money:scale }}</td>
+      <td>{{ row.created_by|default:"—" }}</td>
+      <td><a href="{{ community_prefix }}/payments/{{ row.id }}/">Open</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="9">No payments recorded yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

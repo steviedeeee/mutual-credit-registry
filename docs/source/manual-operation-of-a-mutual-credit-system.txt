@@ -1,0 +1,132 @@
+﻿Manual Operation of a Mutual Credit System
+A Short Outline and Guide
+
+By Stephen DeMeulenaere, 2002
+
+A Mutual Credit System is a system of accounts which allows its users to issue and manage their own personal currency for use within a defined community network of traders.  Mutual Credit Systems are designed to provide an adequate supply of ‘means of exchange’, called an “Internal Currency” within this network of traders, providing its members with increased access to a wide variety of goods and services. As it is a system of accounts, money changes hands on recording ledgers or cheque, and not in cash.
+
+The currency used in a Mutual Credit System is issued interest-free or at an interest rate (preferably interest charged on positive balances only) which covers the cost of its administration and ensures the circulation of the Internal Currency. It is thus essential to keep administration costs down. The principle which maintains this interest-free status is called the 'zero-balance'. The system starts at zero, all accounts start at zero, and all accounts are closed at zero. To be sure that the system stays in balance, the administration must not create Internal Currency and spend them into the system. To be sure that the system is in balance, the sum of positive balances minus the sum of negative balances equals zero.
+
+This short guide will allow any group of people, anywhere, to establish a basic Mutual Credit System. 
+
+Outline
+
+1. Membership and Accounts
+2. Bulletin of Offers and Requests
+3. Transactions
+4. Maintaining Ledgers
+5. Periodic Account Clearing (Period End)
+6. System Analysis
+7. Administration
+8. Development
+Appendix:  Sample Member’s Agreement
+
+1. Membership and Accounts
+
+As a Mutual Credit System is a system of accounts, each member is assigned a trading number upon joining, for which they pay an account opening fee which is used to pay for any hard-currency costs of operating the system. They recieve information about how the system works, and what goods and services are currently being offered by the members, as posted on the Bulletin board.
+
+Their account ledger is made up and put in an Account Holder's Accounts binder. The first three accounts in the System should be reserved for use by the administration. These are the Administration Account #1, Balance Account #2, and Membership Fund #3. The Administration Account receives money from the membership at each Period End to use for its internal expenses. The Balance Account receives a portion of this to be used in case of a system imbalance (see System Analysis). The Membership Account is used for grants, loans, membership development and other expenses related to maintaining a happy and growing group of traders.
+
+Example of an Account Ledger:
+
+Name:	Account:
+Date	With	Account #	Description of Trade	In	Out	Balance
+
+2. Bulletin Board of Offers and Requests
+
+The Marketplace where people can offer and request goods and services can be in person, or it can be on paper. Whichever way, either method nearly always results in personal contact between the traders. Each member, upon opening an account and at any time they wish, lists the goods or services they are Offering or Requesting (Providing or Needing).
+
+This can be in the form of a Bulletin Board in a public space, or as a printed catalogue which can be picked up by or distributed to each member. A Newsletter may be attached to this Bulletin Board with news about the group’s activities and development.
+
+Example of Noticeboard:
+
+Offers	Requests
+Bicycle Repair                    Stephen	Fresh Vegetables                             Barbara
+Offers and Requests made by members can be listed under headings, the following is an example.
+Noticeboard of Offers and Requests
+Offers	Requests
+Agriculture	Agriculture
+Business	Business
+Building	Building
+Crafts	Crafts
+Children	Children
+Education	Education
+Health	Health
+Food	Food
+Transportation	Transportation
+Miscellaneous	Miscellaneous
+Name, Address	Name, Address
+
+3. Transactions
+
+The members of the system consult the catalogue or Bulletin Board and contact each other to trade. They may trade using the internal currency, the national currency, or decide to barter good-for-good, or a combination. Trade in the internal currency is generally the most preferred option, and is the only transaction that is recorded by the Mutual Credit System.
+
+The method of account keeping in the system is often called “Double-Entry”.  The transaction is first recorded on an Transaction Ledger, and is next recorded on the trader's individual account ledgers. Transactions can be recorded in a variety of ways: on a telephone answering machine, in person, by cheque or by printed currency--any way a transaction is made using the internal currency, it must be recorded on the Transaction Ledger. National Currency and barter transactions are not recorded.
+
+The individual making payment is responsible for recording the transaction, and the recipient has a right to ensure that this has been done.
+
+Date	Giver Name	Account #	Receiver Name	Account #	Description of Trade	Amount
+
+4. Accounts
+
+As transaction are recorded, the information from the Transaction Ledger is used to update the member's individual Account Ledgers (#1 above). The individual account ledger should be duplicated using a photocopier or carbon copy so that the administration always has a master copy.
+
+As the Transaction Ledger is also a valuable record, it should also be duplicated and kept in a separate, safe location.
+
+5. Periodic Account Clearing (Period End)
+
+Periodically, every two or three months is suggested, the System should be cleared. Administration charges are applied to each account. The Bulletin Board is cleaned and updated, and the Account Ledger is made available to the members.
+
+Once every year, usually at a General Meeting, national currency charges are applied on next years accounts. Expired accounts are cleared, and the System is renewed for the next year. Before closing an account, the Member should return their account balance to zero-- otherwise it will have to be paid out from the #2 Balance Account.
+
+Every Period, a System Analysis must be conducted to ensure proper account keeping.
+
+6. System Analysis
+
+After all transactions have been processed, total the positive balances and subtract them from the total of negative balances, which should be produced on a second sheet of member names and balances. This number should equal zero. If it does not, an accounting error has occurred and the Transaction Ledger should be audited to find the error.
+
+As accounts go dormant or are terminated, their balances should be brought to zero and removed from the general ledger. They should bring their balance to zero themselves, but if not then money should be drawn from the administration's balance account. 
+
+7. Administration
+
+The following positions are needed to efficiently and cheaply operate a Mutual Credit System. 
+
+a. Administrator. Organization Leader and Coordinator. Registers new accounts, maintains the Bulletin Board, and coordinates delivery of Account Ledger to the membership. 
+
+b. Accountant. Maintains internal and national currency books. Maintains accounts and completes both Period End and System Analysis duties.
+
+c. Transaction Recorder. May also be administrator or accountant.
+
+d. Trustee. Usually a popular member, the trustee upholds the integrity of the system, acts as ombudsperson on behalf of the membership, and has the right to disallow inappropriate transactions.
+
+The members themselves may also form committees to carry out any activities they feel are necessary and for the benefit of the members of the Mutual Credit System.
+
+8. Development
+
+There is free software that is designed for the management of a Mutual Credit System, it is called “mlets” and can be found through an internet search. There are lending circles and other microcredit possibilities that may be implemented for the benefit of the members. It is possible to use the local currency to generate national dollar funds. One large system may decide to create new systems to serve a wide variety of communities: religious, political, geographical, medical, educational and the like. It is also possible to start a cooperative business from the membership. These are some ideas to think about with your group.
+
+It does not take a great deal of work to operate a Mutual Credit System. The benefits to a community of people can be great, whether or not this community is close knit, they will become close through participation in a Mutual Credit System.
+
+For further information , send email to Stephen DeMeulenaere stephen@test.com or see http://ccdev.lets.net 
+
+Appendix:  Sample Member’s Agreement
+
+The following Member’s Agreement is the "contract" and "rights" of account holders of a Mutual Credit System. It is based upon the Agreement used by the Local Exchange Trading System (LETS), but I have simplified it and edited it to be more broadly applicable. Let me know what you think. 
+
+Mutual Credit System
+Account Holder's Agreement
+    1. The LETS System provides members with an information exchange that supports trading, records transactions and keeps accounts as members request.
+    2. Members shall be willing to trade using the internal currency for items they have listed in the Noticeboard. 
+    3. Units of the internal currency can only be transferred from one member's account to another's by the member making payment, or by the Administration applying service charges.
+    4. The Administration of the system will not create the internal currency, and will commit to maintaining a balance of zero in the system as a whole.
+    5. The Trustee may decline to record or may rescind a transaction that is considered inappropriate, or detrimental to the integrity or reputation of the system.
+    6. One Unit of internal currency is considered to represent the nearest equivalent of one National Unit of currency.
+    7. Any account holder may know the trading number, balance and turnover of another account holder at any time.
+    8. Members are responsible for recording their internal currency income for tax purposes. 
+    9. The LETS System is not responsible for the quality of goods or services listed and exchanged by members.
+    10. The Administration is authorized to levy charges on member's accounts in the internal currency at rates assessed by the Trustee in liaison with the Member's Board.
+    11. At termination or dormancy of a membership, the member is responsible for returning their balance to zero, if they have a negative account balance. 
+    12. Account defaults will become the collective debt of the LETS membership, and serviced by member's fees in an account separate to the Administration account. 
+    13. The Trustee may request on behalf of the membership that the member make up their commitment to the community and the request may be made public.
+
+

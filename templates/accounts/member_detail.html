@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load money %}
+
+{% block title %}{{ member.full_name }} — mlets{% endblock %}
+
+{% block content %}
+<h1>{{ member.full_name }}</h1>
+<p class="subtitle">
+  Number {{ membership.member_number }} ·
+  joined {{ member.joined_on|default:"—" }} ·
+  expires {% if membership.expires_on %}{{ membership.expires_on|date:"j M Y" }}{% else %}—{% endif %} ·
+  <span class="tag">{{ membership.status }}</span> ·
+  role <span class="tag">{{ membership.get_role_display }}</span>
+</p>
+
+{% if show_statement %}
+<p class="actions">
+  <a href="{{ community_prefix }}/members/{{ membership.id }}/statement/" class="btn secondary small">
+    Statement of Account
+  </a>
+  <a href="{{ community_prefix }}/members/{{ membership.id }}/certificate/" class="btn secondary small">
+    Account certificate
+  </a>
+  <a href="{{ community_prefix }}/agreements/side-letter/{{ membership.id }}/" class="btn secondary small">
+    Side-letter (for signature)
+  </a>
+  <a href="{{ community_prefix }}/agreements/side-letter/{{ membership.id }}/?format=pdf" class="btn secondary small">
+    Side-letter PDF
+  </a>
+</p>
+{% endif %}
+
+<div class="grid">
+  <div class="stat">
+    <div class="label">Balance</div>
+    <div class="value {{ balance_minor|balance_class }}">
+      {{ balance_minor|money:scale }}
+    </div>
+  </div>
+  <div class="stat">
+    <div class="label">Turnover</div>
+    <div class="value">{{ turnover_minor|money:scale }}</div>
+  </div>
+</div>
+
+{% if user.can_manage_settings %}
+<div class="card">
+  <h3>Role in this community</h3>
+  <form method="post" action="{{ community_prefix }}/members/{{ membership.id }}/role/" class="inline">
+    {% csrf_token %}
+    <select name="role">
+      {% for value, label in roles %}
+        <option value="{{ value }}" {% if membership.role == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn small">Save role</button>
+  </form>
+</div>
+{% endif %}
+
+{% if show_statement %}
+<h2>Statement</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Account # - Name</th>
+      <th>Description</th>
+      <th>Kind</th>
+      <th class="num">Credit</th>
+      <th class="num">Debit</th>
+      <th class="num">Balance</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.value_date }}</td>
+      <td>{{ row.counterparty }}</td>
+      <td>
+        {{ row.description }}
+        {% if row.trustee_requested %}<span class="tag">trustee request</span>{% endif %}
+      </td>
+      <td><span class="tag {{ row.kind }}">{{ row.kind }}</span></td>
+      <td class="num">{% if row.amount_minor > 0 %}{{ row.amount_minor|money:scale }}{% endif %}</td>
+      <td class="num">{% if row.amount_minor < 0 %}{{ row.amount_minor|money:scale }}{% endif %}</td>
+      <td class="num {{ row.balance_after_minor|balance_class }}">{{ row.balance_after_minor|money:scale }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7">No transactions yet. This account opens at zero.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="subtitle">
+  Statements are shown to the member and to the community's staff. Anyone may
+  see this member's balance and turnover.
+</p>
+{% endif %}
+{% endblock %}

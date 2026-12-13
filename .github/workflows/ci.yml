@@ -1,0 +1,64 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: mlets_test
+          POSTGRES_USER: mlets
+          POSTGRES_PASSWORD: mlets
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mlets"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      TEST_DATABASE_URL: postgres://mlets:mlets@localhost:5432/mlets_test
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: mlets_test
+      POSTGRES_USER: mlets
+      POSTGRES_PASSWORD: mlets
+      DJANGO_SECRET_KEY: ci-only-not-a-secret
+      MLETS_COMMUNITY_SLUG: test-community
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --all-groups --frozen
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Check Django is configured
+        run: uv run python manage.py check
+
+      - name: Check for missing migrations
+        run: uv run python manage.py makemigrations --check --dry-run
+
+      - name: Domain unit and property tests
+        run: uv run pytest tests/unit tests/property
+
+      - name: Domain integration tests
+        run: uv run pytest tests/integration -v
+
+      - name: Web tests
+        run: uv run python manage.py test mlets.web --noinput -v 2

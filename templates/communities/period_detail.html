@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load money %}
+
+{% block title %}{{ period.label }} — mlets{% endblock %}
+
+{% block content %}
+<h1>{{ period.label }}</h1>
+<p class="subtitle">
+  {{ period.opens_on }} to {{ period.closes_on }} ·
+  <span class="tag">{{ period.status }}</span>
+</p>
+
+{% if user.can_run_period_end and period.status == "open" %}
+<div class="card">
+  <h3>Apply charges</h3>
+  <p>
+    Choose a policy to see who would be charged and by how much, before
+    anything is posted. The preview is a dry run: it writes nothing.
+  </p>
+
+  <label for="policy">Policy</label>
+  <select id="policy"
+          hx-get="/periods/{{ period.id }}/charge-preview/"
+          hx-trigger="change"
+          hx-target="#preview">
+    <option value="">Choose a policy…</option>
+    {% for policy in policies %}
+      <option value="{{ policy.id }}">{{ policy.name }}</option>
+    {% endfor %}
+  </select>
+
+  <div id="preview" style="margin-top: 1rem;"></div>
+</div>
+
+<div class="card">
+  <h3>Close the period</h3>
+  <p>
+    Closing writes the opening and closing snapshot for every member and
+    checks that the system analysis reads zero. It cannot be undone except
+    by posting a reversing entry.
+  </p>
+  <form method="post" action="{{ community_prefix }}/periods/{{ period.id }}/close/">
+    {% csrf_token %}
+    <button type="submit" class="btn">Close the period</button>
+  </form>
+</div>
+{% endif %}
+
+<div class="card">
+  <h3>Statements</h3>
+  <p>
+    Each active member with an email address receives their Statement of
+    Account as a PDF. Close Period End sends this batch automatically; use this
+    button to retry after a mailbox problem.
+  </p>
+  <form method="post" action="{{ community_prefix }}/periods/{{ period.id }}/send-statements/">
+    {% csrf_token %}
+    <button type="submit" class="btn">Send statements</button>
+  </form>
+</div>
+
+{% if email_logs %}
+<h2>Statement emails</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Address</th>
+      <th>Subject</th>
+      <th>Status</th>
+      <th>Sent</th>
+      <th>Error</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for log in email_logs %}
+    <tr>
+      <td>{{ log.to_address }}</td>
+      <td>{{ log.subject }}</td>
+      <td><span class="tag">{{ log.status }}</span></td>
+      <td>{{ log.sent_at|default:"—" }}</td>
+      <td>{{ log.error|default:"" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>Charge policies</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Policy</th>
+      <th>Kind</th>
+      <th class="num">Rate</th>
+      <th>Applies to</th>
+      <th>Rounding</th>
+      <th>Active</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for policy in policies %}
+    <tr>
+      <td>{{ policy.name }}</td>
+      <td>{{ policy.kind_label }}</td>
+      <td class="num">{{ policy.rate_bps|thousands }} bps</td>
+      <td>{{ policy.applies_to }}</td>
+      <td>{{ policy.rounding }}</td>
+      <td>{% if policy.is_active %}yes{% else %}no{% endif %}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">No charge policies defined.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Charge runs</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Policy</th>
+      <th>Status</th>
+      <th class="num">Members charged</th>
+      <th class="num">Total</th>
+      <th class="num">Rounding dust</th>
+      <th>Run at</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for run in runs %}
+    <tr>
+      <td>{{ run.policy_name }}</td>
+      <td><span class="tag">{{ run.status }}</span></td>
+      <td class="num">{{ run.members_charged }}</td>
+      <td class="num">{{ run.total_minor|money:scale }}</td>
+      <td class="num">{{ run.dust_numerator|thousands }}</td>
+      <td>{{ run.run_at }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">No charges have been applied to this period.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

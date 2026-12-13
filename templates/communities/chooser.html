@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Communities — mlets{% endblock %}
+
+{% block content %}
+<h1>Communities</h1>
+<p class="subtitle">
+  A login belongs to one community and one role. To use another, sign in with
+  the login for that community.
+</p>
+
+<div class="card">
+  {% for item in communities %}
+    <p>
+      <a href="/c/{{ item.slug }}/"><strong>{{ item.name }}</strong></a>
+      <span class="subtitle">· {{ item.unit_name }} · {{ item.status }}</span>
+    </p>
+  {% empty %}
+    <p>Your login is not linked to a membership yet. Ask the administrator.</p>
+  {% endfor %}
+</div>
+
+{% if can_create %}
+<p><a class="btn" href="/communities/new/">Register a community</a></p>
+{% endif %}
+{% endblock %}

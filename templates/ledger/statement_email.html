@@ -1,0 +1,80 @@
+{% load money %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ subject }}</title>
+</head>
+<body style="margin:0;padding:24px;background:#f6f7f9;color:#1c1f24;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;">
+  <div style="max-width:720px;margin:0 auto;background:#ffffff;border:1px solid #dfe3e8;padding:28px;">
+    <h1 style="font-size:18px;margin:0 0 4px;">{{ community.name }}</h1>
+    <p style="margin:0 0 20px;color:#6b7280;font-size:13px;">
+      {% if community.address_line1 %}{{ community.address_line1 }} · {% endif %}
+      {% if community.town %}{{ community.town }}{% endif %}{% if community.region %}, {{ community.region }}{% endif %}
+      {% if community.contact_email %} · {{ community.contact_email }}{% endif %}
+    </p>
+
+    <h2 style="font-size:16px;margin:0 0 4px;">{{ statement.title }}</h2>
+    <p style="margin:0 0 16px;color:#6b7280;font-size:13px;">
+      {{ statement.account_label }} · as at {{ statement.as_of|date:"j M Y" }}
+    </p>
+
+    <table style="border-collapse:collapse;width:100%;font-size:13px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;border-bottom:1px solid #1c1f24;padding:6px 4px;">Date</th>
+          <th style="text-align:left;border-bottom:1px solid #1c1f24;padding:6px 4px;">Account</th>
+          <th style="text-align:left;border-bottom:1px solid #1c1f24;padding:6px 4px;">Description</th>
+          <th style="text-align:right;border-bottom:1px solid #1c1f24;padding:6px 4px;">Credit</th>
+          <th style="text-align:right;border-bottom:1px solid #1c1f24;padding:6px 4px;">Debit</th>
+          <th style="text-align:right;border-bottom:1px solid #1c1f24;padding:6px 4px;">Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td colspan="5" style="padding:6px 4px;border-bottom:1px solid #eee;"><strong>Brought forward</strong></td>
+          <td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:right;">{{ statement.opening_minor|money:scale }}</td>
+        </tr>
+        {% for line in statement.rows %}
+        <tr>
+          <td style="padding:6px 4px;border-bottom:1px solid #eee;">{{ line.date|date:"j M Y" }}</td>
+          <td style="padding:6px 4px;border-bottom:1px solid #eee;">{{ line.account_label }}</td>
+          <td style="padding:6px 4px;border-bottom:1px solid #eee;">{{ line.description }}</td>
+          <td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:right;">{% if line.amount_minor > 0 %}{{ line.amount_minor|money:scale }}{% endif %}</td>
+          <td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:right;">{% if line.amount_minor < 0 %}{{ line.amount_minor|money:scale }}{% endif %}</td>
+          <td style="padding:6px 4px;border-bottom:1px solid #eee;text-align:right;">{{ line.balance_minor|money:scale }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" style="padding:6px 4px;border-bottom:1px solid #eee;">No transactions in this period.</td></tr>
+        {% endfor %}
+        <tr>
+          <td colspan="5" style="padding:6px 4px;border-top:1px solid #1c1f24;"><strong>Carried forward</strong></td>
+          <td style="padding:6px 4px;border-top:1px solid #1c1f24;text-align:right;"><strong>{{ statement.closing_minor|money:scale }}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin:16px 0 0;font-size:13px;">
+      Period totals: credit {{ statement.period_credit_minor|money:scale }},
+      debit {{ statement.period_debit_minor|money:scale }}.
+      Lifetime: credit {{ statement.lifetime_credit_minor|money:scale }},
+      debit {{ statement.lifetime_debit_minor|money:scale }}.
+    </p>
+
+    {% if renewal_notice %}
+    <p style="margin:16px 0 0;padding:12px;background:#e7f0ea;border-left:3px solid #2f6f4e;font-size:13px;">
+      {{ renewal_notice }}
+    </p>
+    {% endif %}
+
+    <p style="margin:20px 0 0;font-size:12px;color:#444;">
+      Please examine this statement at once. If no error is reported within 30
+      days after receipt, the statement will be considered correct.
+    </p>
+    <p style="margin:10px 0 0;font-size:12px;color:#6b7280;">
+      Unit: {{ statement.notes.unit_name }} ·
+      Town / region: {{ statement.notes.town }}{% if statement.notes.region %}, {{ statement.notes.region }}{% endif %} ·
+      Transaction fee: {{ statement.notes.fee }}
+    </p>
+  </div>
+</body>
+</html>

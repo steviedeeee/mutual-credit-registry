@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Passkeys — mlets{% endblock %}
+
+{% block content %}
+<h1>Passkeys</h1>
+<p class="subtitle">
+  A passkey signs you in with your phone, laptop or a security key. The private
+  key stays on the device; this site stores only the public key.
+</p>
+
+{% if credentials %}
+<table>
+  <thead>
+    <tr><th>Name</th><th>Added</th><th>Last used</th><th>Backed up</th><th></th></tr>
+  </thead>
+  <tbody>
+  {% for credential in credentials %}
+    <tr>
+      <td>{{ credential.name }}</td>
+      <td>{{ credential.created_at|date:"j M Y" }}</td>
+      <td>{{ credential.last_used_at|date:"j M Y"|default:"never" }}</td>
+      <td>{% if credential.backed_up %}yes{% else %}no{% endif %}</td>
+      <td>
+        <form method="post" action="{{ community_prefix }}/settings/passkeys/{{ credential.id }}/delete/" class="inline">
+          {% csrf_token %}
+          <button type="submit" class="linkish">Remove</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>You have no passkeys yet.</p>
+{% endif %}
+
+<div class="card">
+  <h3>Add a passkey</h3>
+  <label for="passkey-name">Name</label>
+  <input type="text" id="passkey-name" name="name" value="Passkey" maxlength="100">
+  <button type="button" id="passkey-add" class="btn">Add a passkey</button>
+  <p id="passkey-error" class="msg error" hidden></p>
+  <p class="subtitle">
+    The browser will ask for your device PIN, fingerprint or face. A passkey
+    from another site will not work here.
+  </p>
+</div>
+
+<p><a href="{{ community_prefix }}/settings/">Back to Administration settings</a></p>
+
+<script src="/static/js/passkeys.js" defer></script>
+{% endblock %}

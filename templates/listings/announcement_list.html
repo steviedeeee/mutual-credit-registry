@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Announcements — mlets{% endblock %}
+
+{% block content %}
+<h1>Announcements</h1>
+<p class="subtitle">Updates from the administration.</p>
+
+{% if user.can_manage_settings %}
+<div class="actions" style="margin-bottom: 1rem;">
+  <a href="/admin/listings/announcement/add/" class="btn">New announcement</a>
+</div>
+{% endif %}
+
+{% if current %}
+  <div class="card">
+    <h2>Current announcement</h2>
+    <h3>{{ current.title }}</h3>
+    <p class="subtitle">
+      {{ current.published_on }}
+      {% if current.author %}· {{ current.author }}{% endif %}
+    </p>
+    <p>{{ current.body|linebreaks }}</p>
+  </div>
+{% else %}
+  <div class="card">
+    <p>No announcements just now.</p>
+  </div>
+{% endif %}
+
+{% if previous %}
+  <h2>Previous announcements</h2>
+  {% for announcement in previous %}
+    <div class="card">
+      <h3>{{ announcement.title }}</h3>
+      <p class="subtitle">
+        {{ announcement.published_on }}
+        {% if announcement.author %}· {{ announcement.author }}{% endif %}
+      </p>
+      <p>{{ announcement.body|linebreaks }}</p>
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

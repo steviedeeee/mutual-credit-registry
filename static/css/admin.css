@@ -1,0 +1,57 @@
+/* The Django admin, in the application's palette: light paper, ink and green.
+   The admin's own dark theme is not loaded, so there is one appearance. */
+
+:root,
+html[data-theme="light"] {
+  --primary: #2f6f4e;
+  --secondary: #1c1f24;
+  --accent: #2f6f4e;
+  --primary-fg: #ffffff;
+
+  --body-fg: #1c1f24;
+  --body-bg: #ffffff;
+  --body-quiet-color: #6b7280;
+  --body-loud-color: #1c1f24;
+
+  --header-color: #1c1f24;
+  --header-branding-color: #1c1f24;
+  --header-bg: #ffffff;
+  --header-link-color: #1c1f24;
+
+  --breadcrumbs-fg: #6b7280;
+  --breadcrumbs-link-fg: #2f6f4e;
+  --breadcrumbs-bg: #f6f7f9;
+
+  --link-fg: #2f6f4e;
+  --link-hover-color: #1c1f24;
+  --link-selected-fg: #1c1f24;
+
+  --button-bg: #2f6f4e;
+  --button-fg: #ffffff;
+  --default-button-bg: #2f6f4e;
+  --default-button-hover-bg: #24583e;
+  --close-button-bg: #6b7280;
+  --close-button-hover-bg: #4b5563;
+  --delete-button-bg: #9a3412;
+  --delete-button-hover-bg: #7c2d12;
+
+  --object-tools-fg: #ffffff;
+  --object-tools-bg: #2f6f4e;
+  --object-tools-hover-bg: #24583e;
+
+  --selected-bg: #e7f0ea;
+  --selected-row: #f0f7f3;
+  --darkened-bg: #f6f7f9;
+
+  --error-fg: #9a3412;
+  --message-success-bg: #e7f0ea;
+  --message-warning-bg: #fef3c7;
+  --message-error-bg: #fee2e2;
+}
+
+html { color-scheme: light; }
+
+/* The header is the application masthead: white, with a hairline underneath. */
+#header { border-bottom: 1px solid #dfe3e8; }
+#branding #site-name a { color: #1c1f24; font-weight: 700; }
+#branding #site-name a:hover { color: #2f6f4e; text-decoration: none; }

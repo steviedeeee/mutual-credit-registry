@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load money %}
+
+{% block title %}Certificate of Account — {{ member.full_name }}{% endblock %}
+
+{% block content %}
+<h1>Certificate of Account</h1>
+<p class="subtitle">{{ member.full_name }} · {{ membership.member_number }} · as at {{ as_of|date:"j M Y" }}</p>
+
+<p class="actions">
+  <a href="?format=pdf" class="btn secondary small">PDF</a>
+  <a href="?format=csv" class="btn secondary small">CSV</a>
+  <a href="{{ community_prefix }}/members/{{ membership.id }}/statement/" class="btn secondary small">Statement</a>
+</p>
+
+<div class="card">
+  <p><strong>Account holder:</strong> {{ member.full_name }}</p>
+  <p><strong>Trading number:</strong> {{ membership.member_number }}</p>
+  <p><strong>Balance:</strong>
+    <span class="{{ balance_minor|balance_class }}">{{ balance_minor|money:scale }}</span>
+    {{ unit_name }}
+  </p>
+  <p><strong>Turnover:</strong> {{ turnover_minor|money:scale }} {{ unit_name }}</p>
+  <p><strong>Postings:</strong> {{ transaction_count }}</p>
+  <p class="subtitle">
+    This certifies the position of the account named above, as recorded in the
+    community's ledger.
+  </p>
+</div>
+{% endblock %}

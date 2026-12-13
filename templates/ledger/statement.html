@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load money %}
+
+{% block title %}{{ statement.title }} — mlets{% endblock %}
+
+{% block content %}
+<h1>{{ statement.title }}</h1>
+<p class="subtitle">
+  {{ statement.account_label }} ·
+  as at {{ statement.as_of|date:"j M Y" }}
+</p>
+
+<p class="actions">
+  <a href="?format=pdf{% if selected_period %}&amp;period={{ selected_period.id }}{% endif %}" class="btn secondary small">PDF</a>
+  <a href="?format=csv{% if selected_period %}&amp;period={{ selected_period.id }}{% endif %}" class="btn secondary small">CSV</a>
+  <a href="{{ community_prefix }}/members/{{ membership.id }}/certificate/" class="btn secondary small">Certificate</a>
+</p>
+
+<div class="card">
+  <form method="get" class="inline">
+    <label for="period">Period</label>
+    <select name="period" id="period" onchange="this.form.submit()">
+      <option value="all" {% if not selected_period %}selected{% endif %}>All transactions</option>
+      {% for period in periods %}
+        <option value="{{ period.id }}" {% if selected_period.id == period.id %}selected{% endif %}>
+          {{ period.label }} ({{ period.opens_on|date:"j M" }} – {{ period.closes_on|date:"j M Y" }})
+        </option>
+      {% endfor %}
+    </select>
+    <noscript><button type="submit" class="btn small">Show</button></noscript>
+  </form>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Date</th>
+      <th>Account # - Name</th>
+      <th>Description</th>
+      <th class="num">Credit</th>
+      <th class="num">Debit</th>
+      <th class="num">Balance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="6"><strong>Brought forward</strong></td>
+      <td class="num">{{ statement.opening_minor|money:scale }}</td>
+    </tr>
+    {% for line in statement.rows %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ line.date|date:"j M Y" }}</td>
+        <td>{{ line.account_label }}</td>
+        <td>
+          {{ line.description }}
+          {% if line.trustee_requested %}<span class="tag">trustee request</span>{% endif %}
+        </td>
+        <td class="num">{% if line.amount_minor > 0 %}{{ line.amount_minor|money:scale }}{% endif %}</td>
+        <td class="num">{% if line.amount_minor < 0 %}{{ line.amount_minor|money:scale }}{% endif %}</td>
+        <td class="num {{ line.balance_minor|balance_class }}">{{ line.balance_minor|money:scale }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7">No transactions in this period.</td></tr>
+    {% endfor %}
+    <tr>
+      <td colspan="4"><strong>Totals for the period</strong></td>
+      <td class="num">{{ statement.period_credit_minor|money:scale }}</td>
+      <td class="num">{{ statement.period_debit_minor|money:scale }}</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td colspan="6"><strong>Carried forward</strong></td>
+      <td class="num {{ statement.closing_minor|balance_class }}">{{ statement.closing_minor|money:scale }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="grid">
+  <div class="stat">
+    <div class="label">Lifetime credit</div>
+    <div class="value">{{ statement.lifetime_credit_minor|money:scale }}</div>
+  </div>
+  <div class="stat">
+    <div class="label">Lifetime debit</div>
+    <div class="value">{{ statement.lifetime_debit_minor|money:scale }}</div>
+  </div>
+  <div class="stat">
+    <div class="label">Postings</div>
+    <div class="value">{{ statement.transaction_count }}</div>
+  </div>
+</div>
+
+<p class="subtitle">
+  {{ statement.notes.unit_name }} ·
+  {% if statement.notes.town %}{{ statement.notes.town }}{% endif %}{% if statement.notes.region %}, {{ statement.notes.region }}{% endif %} ·
+  Transaction fee: {{ statement.notes.fee }}
+</p>
+<p class="subtitle">{{ statement.community.name }} · {{ statement.community.contact_email|default:"" }}</p>
+<p class="subtitle">
+  Please examine this statement at once. If no error is reported within 30 days
+  after receipt, the statement will be considered correct.
+</p>
+{% endblock %}

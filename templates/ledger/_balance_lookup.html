@@ -1,0 +1,7 @@
+{% load money %}
+<div class="stat">
+  <div class="label">Current balance</div>
+  <div class="value {{ balance_minor|balance_class }}">
+    {{ balance_minor|money:scale }} {{ unit_name }}
+  </div>
+</div>

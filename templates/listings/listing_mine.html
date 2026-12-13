@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}My listings — mlets{% endblock %}
+
+{% block content %}
+<h1>My listings</h1>
+<p class="subtitle">Everything you have posted in this community.</p>
+
+<div class="actions" style="margin-bottom: 1rem;">
+  <a href="{{ community_prefix }}/bulletin/new/" class="btn">Post another</a>
+  <a href="{{ community_prefix }}/bulletin/" class="btn secondary">Back to the board</a>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Kind</th>
+      <th>Status</th>
+      <th>Published</th>
+      <th>Expires</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for listing in listings %}
+    <tr>
+      <td>{{ listing.title }}</td>
+      <td><span class="tag {{ listing.kind }}">{{ listing.kind }}</span></td>
+      <td><span class="tag {{ listing.status }}">{{ listing.status }}</span></td>
+      <td>{{ listing.published_on }}</td>
+      <td>{{ listing.expires_on|default:"—" }}</td>
+      <td>
+        {% if listing.status == "active" %}
+          <a href="{{ community_prefix }}/bulletin/{{ listing.id }}/edit/">Edit</a>
+          <form method="post" action="{{ community_prefix }}/bulletin/{{ listing.id }}/archive/" class="inline">
+            {% csrf_token %}
+            <button type="submit" class="linkish">Archive</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">You have not posted anything yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

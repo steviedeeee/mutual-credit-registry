@@ -1,0 +1,64 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="{{ theme_colour }}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="{{ community.name }}">
+  <title>{{ community.name }} — Member</title>
+  <link rel="manifest" href="{{ manifest_url }}">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/css/pwa.css?v={{ asset_version }}">
+</head>
+<body
+  data-api-base="{{ api_base }}"
+  data-app-url="{{ app_url }}"
+  data-sw-url="{{ sw_url }}"
+  data-community-slug="{{ community.slug }}">
+  <div class="pwa-shell">
+    <header class="pwa-top">
+      <div class="pwa-identity">
+        <div class="pwa-community">{{ community.name }}</div>
+        <div class="pwa-member" id="pwa-member">Member app</div>
+      </div>
+      <button type="button" class="icon-button" id="open-more" aria-label="More">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      </button>
+    </header>
+
+    <div id="offline-banner" class="offline-banner" hidden>
+      You are offline. The app will reconnect when the connection returns.
+    </div>
+
+    <main id="app-main" class="pwa-main">
+      <div class="loading-state">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Loading your account…</p>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main">
+      <button type="button" data-route="/overview" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        <span>Overview</span>
+      </button>
+      <button type="button" data-route="/pay" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 10h14M5 14h14"/></svg>
+        <span>Pay</span>
+      </button>
+      <button type="button" data-route="/market" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.4-4.2A1 1 0 0 0 17.7 4H6.3a1 1 0 0 0-1 .8zM5 9v10h14V9M9 19v-6h6v6"/></svg>
+        <span>Market</span>
+      </button>
+      <button type="button" data-route="/more" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>More</span>
+      </button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/static/js/pwa.js?v={{ asset_version }}" defer></script>
+</body>
+</html>

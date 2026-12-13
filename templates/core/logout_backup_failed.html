@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Backup failed — mlets{% endblock %}
+
+{% block content %}
+<h1>The database backup did not complete</h1>
+<p class="subtitle">
+  Your sign-out has been stopped so that no work is lost. Nothing has been
+  changed. An administrator may fix the problem and try again, or continue
+  without a backup.
+</p>
+
+<div class="card" style="max-width: 44rem;">
+  <h2>What went wrong</h2>
+  <p><code>{{ error|default:"The backup did not report a reason." }}</code></p>
+  {% if backup.path %}
+    <p class="subtitle">Attempted file: {{ backup.path }}</p>
+  {% endif %}
+  <p class="subtitle">
+    You are still signed in. Check that the PostgreSQL client tools are
+    installed and that the backup directory is writable, then sign out again.
+  </p>
+
+  <form method="post" action="{{ community_prefix }}/logout/">
+    {% csrf_token %}
+    <input type="hidden" name="override" value="yes">
+    <input type="hidden" name="reason" value="{{ error|default:'backup failed' }}">
+    <input type="hidden" name="backup_path" value="{{ backup.path|default:'' }}">
+    <button type="submit" class="btn danger">Continue signing out without a backup</button>
+    <a href="{{ community_prefix }}/" class="btn secondary">Stay signed in</a>
+  </form>
+</div>
+{% endblock %}

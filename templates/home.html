@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load money %}
+
+{% block title %}Dashboard — mlets{% endblock %}
+
+{% block content %}
+<h1>{{ community.name|default:"mlets" }}</h1>
+<p class="subtitle">{{ community.unit_name|default:"" }}</p>
+
+{% if community %}
+<div class="grid">
+  <div class="stat">
+    <div class="label">Members</div>
+    <div class="value">{{ member_count|default:0 }}</div>
+  </div>
+  <div class="stat">
+    <div class="label">Payments recorded</div>
+    <div class="value">{{ payment_count|default:0 }}</div>
+  </div>
+  <div class="stat">
+    <div class="label">Turnover</div>
+    <div class="value">{{ turnover_minor|default:0|money:community.decimal_scale }}</div>
+  </div>
+  <div class="stat">
+    <div class="label">System analysis</div>
+    <div class="value {{ net_minor|balance_class }}">
+      {{ net_minor|default:0|money:community.decimal_scale }}
+    </div>
+  </div>
+</div>
+
+{% if net_minor %}
+  <div class="card">
+    <h3>The community does not net to zero</h3>
+    <p>
+      The sum of positive balances minus the sum of negative balances is
+      {{ net_minor|money:community.decimal_scale }}. This should never happen:
+      every payment is a double-entry posting, so the books balance by
+      construction. Please report it to the trustee.
+    </p>
+  </div>
+{% endif %}
+
+{% if current_period and user.can_run_period_end %}
+<div class="card">
+  <h3>Close Period End</h3>
+  <p>
+    {{ current_period.label }} ·
+    {{ current_period.opens_on }} to {{ current_period.closes_on }}
+  </p>
+  {% if monthly_policy_name or monthly_flat_fee_name %}
+    <p>
+      Closing applies
+      {% if monthly_flat_fee_name %}
+        the monthly flat fee <strong>{{ monthly_flat_fee_name }}</strong>
+      {% endif %}
+      {% if monthly_flat_fee_name and monthly_policy_name %}and then{% endif %}
+      {% if monthly_policy_name %}
+        demurrage <strong>{{ monthly_policy_name }}</strong> on the balance
+        the flat fee leaves
+      {% endif %}
+      to every eligible member, then closes the period and writes the member
+      snapshots. It all happens together: if any step fails, nothing is
+      changed. It refuses if the books do not net to zero.
+    </p>
+    <form method="post" action="{{ community_prefix }}/periods/{{ current_period.id }}/close/">
+      {% csrf_token %}
+      <button type="submit" class="btn">Close Period End</button>
+    </form>
+  {% else %}
+    <p>
+      No monthly charges are set, so the period cannot be closed yet. Choose
+      them in <a href="{{ community_prefix }}/settings/">Administration settings</a>.
+    </p>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="card">
+  <h3>Getting started</h3>
+  <ul>
+    <li><a href="{{ community_prefix }}/members/">The roster</a> — who is in the system and where they stand.</li>
+    {% if user.can_record_transactions %}
+    <li><a href="{{ community_prefix }}/payments/new/">Record a payment</a> — a member paying another member.</li>
+    {% endif %}
+    <li><a href="{{ community_prefix }}/periods/">Period End</a> — apply charges, then close the period.</li>
+    <li><a href="{{ community_prefix }}/bulletin/">Marketplace</a> — offers and requests.</li>
+  </ul>
+</div>
+{% else %}
+<div class="card">
+  <h3>No community configured</h3>
+  <p>
+    Set <code>MLETS_COMMUNITY_SLUG</code> in your environment to the slug of
+    the community this deployment administers, then create it with:
+  </p>
+  <pre>python manage.py create_community --slug your-town --name "Your Town Mutual Credit" --unit "Credits"</pre>
+</div>
+{% endif %}
+{% endblock %}

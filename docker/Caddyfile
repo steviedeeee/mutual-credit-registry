@@ -1,0 +1,22 @@
+# Caddy: automatic TLS and a reverse proxy to the web container.
+#
+# Set MLETS_DOMAIN to the hostname the community uses. Caddy obtains and
+# renews the certificate itself.
+
+{$MLETS_DOMAIN} {
+	encode zstd gzip
+
+	# Security headers that do not get in the way of the app.
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy same-origin
+		-Server
+	}
+
+	# The admin site and the sign-in page must never be cached.
+	@private path /admin* /login* /logout*
+	header @private Cache-Control "no-store"
+
+	reverse_proxy web:8000
+}

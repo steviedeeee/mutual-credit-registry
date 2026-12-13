@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Marketplace — mlets{% endblock %}
+
+{% block content %}
+<h1>Marketplace</h1>
+<p class="subtitle">
+  The marketplace. Offers on the left, requests on the right.
+</p>
+<p class="subtitle">
+  The System is not responsible for the quality of goods or services exchanged.
+</p>
+
+<div class="actions" style="margin-bottom: 1rem;">
+  <a href="{{ community_prefix }}/bulletin/new/" class="btn">Post an offer or a request</a>
+  <a href="{{ community_prefix }}/bulletin/mine/" class="btn secondary">My listings</a>
+</div>
+
+<form method="get" class="actions" style="margin-bottom: 1rem;">
+  <select name="kind" onchange="this.form.submit()">
+    <option value="">Offers and requests</option>
+    <option value="offer" {% if kind == "offer" %}selected{% endif %}>Offers only</option>
+    <option value="request" {% if kind == "request" %}selected{% endif %}>Requests only</option>
+  </select>
+  <select name="category" onchange="this.form.submit()">
+    <option value="">All categories</option>
+    {% for c in categories %}
+      <option value="{{ c.id }}"
+        {% if category == c.id|stringformat:"s" %}selected{% endif %}>
+        {{ c.name }}
+      </option>
+    {% endfor %}
+  </select>
+</form>
+
+<div class="board">
+  <div>
+    <h2>Offers</h2>
+    {% for listing in offers %}
+      <div class="listing">
+        <h3>{{ listing.title }}</h3>
+        <p>{{ listing.body }}</p>
+        <p class="who">
+          {{ listing.first_name }} {{ listing.last_name }}
+          ({{ listing.member_number }})
+          {% if listing.category %}· {{ listing.category }}{% endif %}
+          · {{ listing.published_on }}
+        </p>
+      </div>
+    {% empty %}
+      <p class="subtitle">Nothing on offer just now.</p>
+    {% endfor %}
+  </div>
+
+  <div>
+    <h2>Requests</h2>
+    {% for listing in requests %}
+      <div class="listing">
+        <h3>{{ listing.title }}</h3>
+        <p>{{ listing.body }}</p>
+        <p class="who">
+          {{ listing.first_name }} {{ listing.last_name }}
+          ({{ listing.member_number }})
+          {% if listing.category %}· {{ listing.category }}{% endif %}
+          · {{ listing.published_on }}
+        </p>
+      </div>
+    {% empty %}
+      <p class="subtitle">Nothing requested just now.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Member app — {{ community.name }}{% endblock %}
+
+{% block content %}
+<h1>The member app is for members</h1>
+<p class="subtitle">
+  This login is not linked to a membership in {{ community.name }}. The member
+  app records payments as a payer and shows that member's own account.
+</p>
+<p>
+  <a href="{{ community_prefix }}/" class="btn">Back to the back office</a>
+</p>
+{% endblock %}
