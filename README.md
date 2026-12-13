@@ -1,15 +1,10 @@
 Built using OpenCode and DeepSeek V4.1 Flash 1017
 
-# mlets — a modern rebuild of MultiLETS Manager
+# Mutual Credit Registry — Multiple Mutual Credit Systems For One Area
 
-Rebuild of the 1993–2004 **MultiLETS** mutual-credit (LETS) system as a modern,
-correctness-first web application.
+Welcome to the Mutual Credit Registry, a modern rebuild of the original 1993-2004 MultiLETS Manager v1.3 as a modern, correctness-first web application.
 
-MultiLETS managed **community currencies**: closed trading networks where members
-trade with an internal currency backed by nothing but each other's credit. The
-legacy program was a Clarion/TopSpeed DOS app storing flat `.DAT` files, with
-balances maintained as denormalized counters and the system's zero-sum invariant
-checked manually at period end.
+This system allows any geographical area from neighbourhood to regional area to manage any number of Local or Community Currencies, Time Banks or any closed trading network where members trade with an internal currency backed by nothing but each other's credit through a single installation. Administration of any or all systems can be managed by one individual or group of individuals, and any system in the network can have its own administration. Transactions are recorded by the Payer scanning the Payee's QR code and submitting the transaction through a progressive web app.
 
 This repository rebuilds the domain on a real double-entry ledger that the
 database itself guarantees is balanced, and puts a small web application on top.
