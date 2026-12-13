@@ -4,7 +4,7 @@ Built using OpenCode and DeepSeek V4.1 Flash 1017
 
 Welcome to the Mutual Credit Registry, a modern rebuild of the original 1993-2004 MultiLETS Manager v1.3 as a modern, correctness-first web application.
 
-This system allows any geographical area from neighbourhood to regional area to manage any number of Local or Community Currencies, Time Banks or any closed trading network where members trade with an internal currency backed by nothing but each other's credit through a single installation. Administration of any or all systems can be managed by one individual or group of individuals, and any system in the network can have its own administration. Transactions are recorded by the Payer scanning the Payee's QR code and submitting the transaction through a progressive web app.
+This platform enables communities—from single neighborhoods to entire regions—to run multiple Local Currencies, Time Banks, or mutual credit networks from a single installation. Each network can be managed independently by its own administrators, or a single team can oversee the entire ecosystem. Members record transactions effortlessly via a progressive web app simply by scanning the payee’s QR code.
 
 This repository rebuilds the domain on a real double-entry ledger that the
 database itself guarantees is balanced, and puts a small web application on top.
