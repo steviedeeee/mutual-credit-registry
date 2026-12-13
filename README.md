@@ -1,6 +1,6 @@
 Built using OpenCode and DeepSeek V4.1 Flash 1017
 
-# Mutual Credit Registry — Multiple Mutual Credit Systems For One Area
+# Mutual Credit Registry
 
 Welcome to the Mutual Credit Registry, a modern rebuild of the original 1993-2004 MultiLETS Manager v1.3 as a modern, correctness-first web application.
 
