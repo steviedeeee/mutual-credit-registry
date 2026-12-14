@@ -1,10 +1,10 @@
 Built using OpenCode and DeepSeek V4.1 Flash 1017
 
-# Mutual Credit Registry
-
-Welcome to the Mutual Credit Registry, a modern rebuild of the original 1993-2004 MultiLETS Manager v1.3 as a modern, correctness-first web application.
+# Mutual Credit Society
 
 This platform enables communities—from single neighborhoods to entire regions—to run multiple Local Currencies, Time Banks, or mutual credit networks from a single installation. Each network can be managed independently by its own administrators, or a single team can oversee the entire ecosystem. Members record transactions effortlessly via a progressive web app simply by scanning the payee’s QR code.
+
+Welcome to the Mutual Credit Registry, a modern rebuild of the original 1993-2004 MultiLETS Manager v1.3 as a modern, correctness-first web application.
 
 This repository rebuilds the domain on a real double-entry ledger that the
 database itself guarantees is balanced, and puts a small web application on top.
